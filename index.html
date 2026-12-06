@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -47,11 +48,25 @@
     }
 
     #bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%)
+    }
+
+    #net {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0
     }
 
     a {
@@ -83,9 +98,13 @@
     }
 
     h1 {
+      position: relative;
+      width: fit-content;
+      max-width: 100%;
       font: 800 clamp(3rem, 9vw, 7.2rem)/.95 var(--display);
       color: #fff;
-      letter-spacing: -.03em
+      letter-spacing: -.03em;
+      filter: drop-shadow(0 0 22px rgba(242, 153, 74, .22))
     }
 
     h1 span {
@@ -95,6 +114,66 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent
+    }
+
+    h1 svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none
+    }
+
+    .thr {
+      fill: none;
+      stroke: #ffc857;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      filter: drop-shadow(0 0 5px rgba(255, 200, 87, .55));
+      animation: dr 3.2s .4s forwards
+    }
+
+    .thr+.thr {
+      animation-delay: 1s
+    }
+
+    .bulb {
+      fill: #ffd978;
+      animation: tw 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px #ffc857)
+    }
+
+    .bulb:nth-child(odd) {
+      animation-delay: -1.1s
+    }
+
+    .bulb:nth-child(3n) {
+      animation-duration: 1.8s;
+      animation-delay: -.6s
+    }
+
+    .bulb:nth-child(4n) {
+      animation-duration: 2.6s;
+      animation-delay: -1.7s
+    }
+
+    @keyframes dr {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @keyframes tw {
+      0%, 100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .2
+      }
     }
 
     h2 {
@@ -268,193 +347,257 @@
       font-size: .95rem
     }
 
-    .skill-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 24px;
-      perspective: 1100px
-    }
-
-    .skill-card {
+    .skills-pills {
       display: flex;
-      flex-direction: column;
-      padding: 26px 28px 28px;
-      border-radius: 20px;
-      transform-style: preserve-3d;
-      transition: transform .25s ease-out, border-color .25s, box-shadow .25s;
-      will-change: transform
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px
     }
 
-    .skill-card:hover {
-      border-color: var(--flame);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(242, 153, 74, .4)
+    .skills-pills span {
+      border: 1px solid var(--c);
+      color: var(--c);
+      border-radius: 30px;
+      padding: 9px 22px;
+      font: 500 13px/1.3 var(--display);
+      letter-spacing: .08em;
+      background: rgba(7, 28, 52, .45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: fl 4s ease-in-out infinite;
+      transition: background .25s, box-shadow .25s, transform .25s;
+      cursor: default
     }
 
-    .skill-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      position: relative
+    .skills-pills span:nth-child(odd) {
+      animation-delay: -2s
     }
 
-    .skill-icon {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      background: rgba(7, 28, 52, .65);
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      color: var(--sky);
-      box-shadow: inset 0 1px 0 rgba(192, 206, 209, .12);
-      transition: color .25s ease, border-color .25s ease, box-shadow .25s ease
+    .skills-pills span:hover {
+      background: rgba(255, 255, 255, .07);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .35), 0 0 14px color-mix(in srgb, var(--c) 35%, transparent);
+      transform: translateY(-2px)
     }
 
-    .skill-card:hover .skill-icon {
-      color: var(--flame-glow);
-      border-color: var(--flame);
-      box-shadow: inset 0 1px 0 rgba(242, 201, 76, .25), 0 0 14px rgba(242, 153, 74, .4)
-    }
-
-    .skill-icon svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round
-    }
-
-    .skill-info {
-      flex: 1;
-      padding-right: 34px
-    }
-
-    .skill-title {
-      font: 700 1.25rem/1.2 'Playfair Display', Georgia, serif;
-      color: #fff;
-      letter-spacing: -.01em;
-      transition: background .25s ease
-    }
-
-    .skill-card:hover .skill-title {
-      background: linear-gradient(120deg, #fff 0%, var(--flame) 80%, var(--flame-glow) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent
-    }
-
-    .skill-desc {
-      font: 400 .86rem/1.45 var(--body);
-      color: var(--mist);
-      margin-top: 4px;
-      opacity: .9
-    }
-
-    .skill-count {
-      position: absolute;
-      top: 0;
-      right: 0;
-      font: 700 .92rem var(--display);
-      background: linear-gradient(135deg, var(--sky), var(--flame));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-      letter-spacing: .04em;
-      opacity: .95
-    }
-
-    .skill-items {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(135, 178, 204, .14);
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 16px
-    }
-
-    .skill-items li {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font: 500 .94rem/1.35 var(--body);
-      color: #fff
-    }
-
-    .skill-bullet {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--steel);
-      flex-shrink: 0;
-      box-shadow: 0 0 6px rgba(98, 152, 188, .6);
-      transition: background .2s, box-shadow .2s
-    }
-
-    .skill-card:hover .skill-bullet {
-      background: var(--flame);
-      box-shadow: 0 0 8px var(--flame)
-    }
-
-    @media(max-width:440px) {
-      .skill-items {
-        grid-template-columns: 1fr;
-        gap: 8px
-      }
-
-      .skill-card {
-        padding: 20px 20px 22px
+    @keyframes fl {
+      50% {
+        translate: 0 -6px
       }
     }
 
     
-    /* Services Section Styles (Oval Badges) */
-    .services-box {
-      display: flex;
-      flex-wrap: wrap;
+    /* Services Section Styles (Compact Cards) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      padding: 34px 30px;
-      border-radius: 24px;
       margin-top: 26px;
-      align-items: center;
+      perspective: 1000px
     }
 
-    .service-oval {
-      display: inline-flex;
-      align-items: center;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background: rgba(7, 28, 52, .75);
-      border: 1px solid var(--line);
-      color: var(--flame-glow);
-      font: 500 1.02rem/1.2 var(--display);
-      letter-spacing: .01em;
-      cursor: default;
-      transition: border-color .25s ease, color .25s ease, background .25s ease, transform .25s ease, box-shadow .25s ease;
-      user-select: none;
+    .svc-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 16px 17px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .18s ease-out, border-color .25s ease, box-shadow .25s ease
     }
 
-    .service-oval:hover {
+    .svc-card:hover {
       border-color: var(--flame);
-      color: #fff;
-      background: rgba(242, 153, 74, .14);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, .3), 0 0 16px rgba(242, 153, 74, .3);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, .42), 0 0 0 1px rgba(242, 153, 74, .45)
     }
 
-    @media(max-width:760px) {
-      .services-box {
-        padding: 22px 16px;
-        gap: 10px;
+    .svc-top {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .svc-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(7, 28, 52, .85);
+      border: 1px solid var(--line);
+      color: var(--sky);
+      transition: color .25s, border-color .25s, background .25s, box-shadow .25s
+    }
+
+    .svc-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .svc-card:hover .svc-icon {
+      color: var(--ink);
+      border-color: var(--flame);
+      background: linear-gradient(135deg, var(--flame), var(--flame-glow));
+      box-shadow: 0 6px 16px rgba(242, 153, 74, .35)
+    }
+
+    .svc-card h3 {
+      font: 700 .96rem/1.25 var(--display);
+      color: #fff;
+      transition: color .2s
+    }
+
+    .svc-card:hover h3 {
+      color: var(--flame-glow)
+    }
+
+    .svc-card p {
+      font: 400 .82rem/1.45 var(--body);
+      color: var(--mist);
+      opacity: .9
+    }
+
+    @media(max-width:1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px
       }
-      .service-oval {
-        padding: 9px 16px;
-        font-size: .92rem;
+    }
+
+    @media(max-width:580px) {
+      .services-grid {
+        grid-template-columns: 1fr
+      }
+
+      .svc-card {
+        padding: 16px 18px
+      }
+    }
+
+    /* Projects Sliding Marquee */
+    .prj-sub {
+      color: var(--sky);
+      font-size: .96rem;
+      margin: -14px 0 14px
+    }
+
+    .prj-stage {
+      position: relative
+    }
+
+    .mq {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      padding: 20px 0
+    }
+
+    .track {
+      display: flex;
+      gap: 26px;
+      width: max-content;
+      will-change: transform
+    }
+
+    .track .tw {
+      width: 340px;
+      flex: none;
+      display: flex;
+      perspective: 900px
+    }
+
+    .track .card {
+      width: 100%;
+      transition: transform .18s ease-out, border-color .25s, box-shadow .25s
+    }
+
+    .prj-ctl {
+      pointer-events: none
+    }
+
+    .prj-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(135, 178, 204, .45);
+      background: rgba(7, 28, 52, .88);
+      color: var(--sky);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      pointer-events: auto;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+      transition: transform .2s, background .2s, color .2s, border-color .2s, box-shadow .2s
+    }
+
+    .prj-btn.prev {
+      left: -14px
+    }
+
+    .prj-btn.next {
+      right: -14px
+    }
+
+    .prj-btn:hover {
+      transform: translateY(-50%) scale(1.08);
+      background: linear-gradient(135deg, var(--flame), var(--flame-glow));
+      color: var(--ink);
+      border-color: var(--flame);
+      box-shadow: 0 10px 26px rgba(242, 153, 74, .45)
+    }
+
+    .prj-btn:active {
+      transform: translateY(-50%) scale(.96)
+    }
+
+    .prj-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    @media(max-width:900px) {
+      .prj-ctl {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 6px;
+        pointer-events: auto
+      }
+
+      .prj-btn {
+        position: static;
+        transform: none
+      }
+
+      .prj-btn:hover {
+        transform: scale(1.08)
+      }
+
+      .prj-btn:active {
+        transform: scale(.96)
+      }
+    }
+
+    @media(max-width:600px) {
+      .track .tw {
+        width: 285px
       }
     }
 
@@ -734,10 +877,21 @@
       .hero-in>* {
         animation: none;
       }
+      .thr {
+        animation: none;
+        stroke-dashoffset: 0;
+      }
+      .bulb {
+        animation: none;
+      }
+      .skills-pills span {
+        animation: none;
+      }
       html {
         scroll-behavior: auto;
       }
-      .card {
+      .card,
+      .svc-card {
         transition: none;
       }
     }
@@ -1112,14 +1266,47 @@
       font-size: 1.3rem
     }
 
-    .cert .links .btn {
-      background: var(--steel);
-      color: var(--ink)
+    .cert-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px
     }
 
-    .cert:hover .links .btn {
+    .cert-head .tag {
+      align-self: center
+    }
+
+    .cert-arrow {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(7, 28, 52, .82);
+      border: 1px solid rgba(135, 178, 204, .45);
+      color: var(--sky);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+      transition: transform .2s, background .2s, color .2s, border-color .2s, box-shadow .2s
+    }
+
+    .cert-arrow svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .cert:hover .cert-arrow {
+      transform: scale(1.1) translate(1px, -1px);
       background: linear-gradient(135deg, var(--flame), var(--flame-glow));
-      border-color: var(--flame)
+      color: var(--ink);
+      border-color: var(--flame);
+      box-shadow: 0 8px 22px rgba(242, 153, 74, .45)
     }
 
     /* Project Details Modal */
@@ -1511,6 +1698,11 @@
       line-height: 1.68
     }
 
+    .about-bio-text strong {
+      color: #fff;
+      font-weight: 600
+    }
+
     .about-badges {
       display: flex;
       flex-wrap: wrap;
@@ -1792,40 +1984,17 @@
       margin-top: 4px
     }
 
-    .achieve-org {
-      font: 600 .92rem var(--display);
-      color: var(--sky);
-      margin-bottom: 4px
-    }
-
     .achieve-desc {
       color: var(--mist);
       font-size: .96rem;
       line-height: 1.65;
       flex: 1
     }
-
-    .achieve-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(135, 178, 204, .14)
-    }
-
-    .achieve-chips span {
-      font-size: .82rem;
-      padding: 4px 12px;
-      border-radius: 8px;
-      background: rgba(7, 28, 52, .75);
-      border: 1px solid var(--line);
-      color: #fff
-    }
   </style>
 </head>
 
 <body>
+  <canvas id="net" aria-hidden="true"></canvas>
   <canvas id="bg" aria-hidden="true"></canvas>
   <div id="bar"></div>
   <header>
@@ -1946,14 +2115,10 @@
     <section id="home">
       <div class="hero-in">
         <p class="role">Information Technology Student | <span class="flame">AI/ML</span> and Full Stack Development</p>
-        <h1>Fatima<span>Iqbal</span></h1>
-        <p class="lead">I build AI-powered applications, secure systems and web and mobile platforms. I am looking for
-          an internship in software development or AI/ML.</p>
+        <h1>Fatima<span>Iqbal</span><svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><path class="thr" pathLength="1" d="M-20 74 Q95 148 210 88 T430 58 T640 36 T780 6"/><path class="thr" pathLength="1" d="M-25 256 Q115 186 245 234 T450 210 T650 174 T795 148"/><circle class="bulb" cx="-20" cy="74" r="2.8"/><circle class="bulb" cx="95" cy="115" r="3.5"/><circle class="bulb" cx="210" cy="88" r="3.4"/><circle class="bulb" cx="323" cy="51" r="3.2"/><circle class="bulb" cx="430" cy="58" r="3.5"/><circle class="bulb" cx="535" cy="68" r="3.2"/><circle class="bulb" cx="640" cy="36" r="3.6"/><circle class="bulb" cx="780" cy="6" r="3"/><circle class="bulb" cx="113" cy="216" r="3.5"/><circle class="bulb" cx="245" cy="234" r="3.4"/><circle class="bulb" cx="450" cy="210" r="3.5"/><circle class="bulb" cx="538" cy="165" r="3"/><circle class="bulb" cx="650" cy="174" r="3.6"/><circle class="bulb" cx="795" cy="148" r="3"/><circle class="bulb" cx="48" cy="14" r="2.3"/><circle class="bulb" cx="285" cy="8" r="2.4"/><circle class="bulb" cx="485" cy="16" r="2.2"/><circle class="bulb" cx="690" cy="-10" r="2.4"/><circle class="bulb" cx="155" cy="152" r="2.5"/><circle class="bulb" cx="382" cy="134" r="2.3"/><circle class="bulb" cx="595" cy="118" r="2.5"/><circle class="bulb" cx="28" cy="288" r="2.2"/><circle class="bulb" cx="335" cy="282" r="2.4"/><circle class="bulb" cx="590" cy="236" r="2.3"/><circle class="bulb" cx="725" cy="208" r="2.2"/></svg></h1>
+        <p class="lead">I build AI-powered applications, secure systems, and web and mobile platforms.</p>
         <div class="row">
           <a class="btn fill" href="#projects">View projects</a>
-          <a class="btn" href="https://github.com/Fatima1166" target="_blank" rel="noopener">GitHub profile</a>
-          <a class="btn" href="https://www.linkedin.com/in/fatima1166/" target="_blank" rel="noopener">LinkedIn
-            profile</a>
           <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=fatimaiqbal1166@gmail.com" target="_blank"
             rel="noopener">Gmail me</a>
         </div>
@@ -1963,22 +2128,26 @@
     <section id="about">
       <div class="about-header">
         <span class="exp-eyebrow">ABOUT ME</span>
-        <h2 class="about-title">Bridging AI Research with <span>Full-Stack</span> Engineering</h2>
+        <h2 class="about-title">Where <span>AI Engineering</span> Meets Full-Stack Craft</h2>
       </div>
 
       <div class="about-grid">
         <!-- Bio Card -->
         <article class="glass about-card about-bio">
-          <p class="about-bio-lead">I am an <strong>Information Technology undergraduate at Foundation
-              University</strong> passionate about developing secure, intelligent, and scalable digital solutions.</p>
-          <p class="about-bio-text">My journey merges applied research in energy analytics with hands-on software
-            engineering — architecting everything from medical AI skin analysis tools to custom metamorphic ciphers and
-            real-time operational dashboards.</p>
-          <p class="about-bio-text">Driven by a rigorous problem-solving approach, I specialize in designing robust OOP systems, high-efficiency data pipelines, and scalable RESTful architectures. I thrive at the intersection of machine learning and modern web technologies to engineer impactful, real-world solutions.</p>
+          <p class="about-bio-lead">I’m an <strong>AI/ML &amp; Full-Stack Developer</strong> pursuing a BS in Information
+            Technology at Foundation University, focused on turning complex ideas into fast, secure, and usable
+            products.</p>
+          <p class="about-bio-text">From training convolutional neural networks and LLM workflows in
+            <strong>DermaScanAI</strong> to building citation-grounded <strong>RAG document assistants</strong>,
+            polymorphic encryption tools, and real-time analytics dashboards, I enjoy owning the complete stack: data
+            pipelines, APIs, databases, and intuitive interfaces.</p>
+          <p class="about-bio-text">Alongside my studies, I serve as a <strong>Research Assistant in Energy
+              Analytics</strong> and a <strong>Teaching Assistant for Programming Fundamentals</strong> at FUI,
+            analyzing national energy patterns with machine learning while mentoring students in clean problem-solving.</p>
           <div class="about-badges">
             <span class="about-badge">Islamabad, Pakistan</span>
-            <span class="about-badge">Expected Grad: 2027</span>
-            <span class="about-badge">Open for Internships & AI Roles</span>
+            <span class="about-badge">BS IT · Class of 2027</span>
+            <span class="about-badge">AI/ML &amp; Full-Stack Development</span>
           </div>
         </article>
 
@@ -1990,7 +2159,7 @@
             </div>
             <div>
               <h3>Bachelor of Science in Information Technology</h3>
-              <p class="meta">Foundation University, 2023 — 2027</p>
+              <p class="meta">Foundation University Islamabad · 2023 to 2027</p>
             </div>
           </div>
 
@@ -2005,12 +2174,12 @@
           <div>
             <h4 class="coursework-title">Key Academic Coursework</h4>
             <div class="coursework-chips">
-              <span>Data Structures & Algorithms</span>
-              <span>OOP (C++ & Python)</span>
+              <span>Data Structures &amp; Algorithms</span>
+              <span>OOP (C++ &amp; Python)</span>
               <span>Database Systems</span>
               <span>Artificial Intelligence</span>
               <span>Computer Networks</span>
-              <span>Cyber Security Fundamentals</span>
+              <span>Cyber Security</span>
             </div>
           </div>
         </article>
@@ -2020,21 +2189,18 @@
       <div class="about-stats">
         <div class="glass stat-card">
           <span class="stat-num">07+</span>
-          <h4 class="stat-title">Engineered Projects</h4>
-          <p class="stat-desc">Healthcare AI mobile apps, RAG document assistants, operational dashboards, and
-            cryptography systems.</p>
+          <h4 class="stat-title">End-to-End Projects</h4>
+          <p class="stat-desc">AI healthcare mobile apps, RAG assistants, full-stack dashboards, and security systems.</p>
         </div>
         <div class="glass stat-card">
           <span class="stat-num">02</span>
-          <h4 class="stat-title">Academic Leadership Roles</h4>
-          <p class="stat-desc">Research Assistant in Energy Analytics and Teaching Assistant in Programming Fundamentals
-            at FUI.</p>
+          <h4 class="stat-title">Academic Roles at FUI</h4>
+          <p class="stat-desc">Research Assistant in Energy Analytics &amp; Teaching Assistant in Programming Fundamentals.</p>
         </div>
         <div class="glass stat-card">
           <span class="stat-num">03</span>
           <h4 class="stat-title">Industry Certifications</h4>
-          <p class="stat-desc">Certified by IBM (AI Fundamentals), Cisco (Data Science & Python), and DigiSkills (Full
-            Stack MERN).</p>
+          <p class="stat-desc">IBM AI Fundamentals, Cisco Data Science with Python, and DigiSkills Full-Stack MERN.</p>
         </div>
       </div>
     </section>
@@ -2051,7 +2217,7 @@
           </div>
           <article class="glass exp-card">
             <p class="exp-company">Foundation University</p>
-            <h3 class="exp-role">Research Assistant — FUI Energy Analytics</h3>
+            <h3 class="exp-role">Research Assistant · FUI Energy Analytics</h3>
             <ul class="exp-list">
               <li>Collecting, cleaning, analyzing, and visualizing energy data</li>
               <li>Exploring AI, Machine Learning, and data-driven approaches to identify patterns</li>
@@ -2066,7 +2232,7 @@
           </div>
           <article class="glass exp-card">
             <p class="exp-company">Foundation University</p>
-            <h3 class="exp-role">Teaching Assistant — Programming Fundamentals (PF)</h3>
+            <h3 class="exp-role">Teaching Assistant · Programming Fundamentals (PF)</h3>
             <ul class="exp-list">
               <li>Assisted students with programming concepts, lab tasks and practical exercises</li>
               <li>Helped students understand basic programming concepts and solve coding problems</li>
@@ -2078,12 +2244,26 @@
 
     <section id="projects">
       <h2>Projects</h2>
-      <div class="grid" id="grid"></div>
+      <p class="prj-sub">Hover to pause, use arrows to slide, or click any card to view details.</p>
+      <div class="prj-stage">
+        <div class="mq" id="prjMq">
+          <div class="track" id="grid"></div>
+        </div>
+        <div class="prj-ctl">
+          <button class="prj-btn prev" id="prjPrev" type="button" aria-label="Previous project">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <button class="prj-btn next" id="prjNext" type="button" aria-label="Next project">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
     </section>
 
     <section id="skills">
       <h2>Technical skills</h2>
-      <div class="skill-grid" id="skillList"></div>
+      <p class="prj-sub">Tools and technologies I use across AI/ML and full-stack development.</p>
+      <div class="skills-pills" id="skillList"></div>
     </section>
 
     <section id="services">
@@ -2091,16 +2271,70 @@
         <span class="exp-eyebrow">SERVICES</span>
         <h2 class="exp-title">What I Offer</h2>
       </div>
-      <div class="glass services-box">
-        <span class="service-oval">Web Development</span>
-          <span class="service-oval">UI & Frontend Development</span>
-        <span class="service-oval">Mobile App Development</span>
-        <span class="service-oval">AI & Machine Learning Solutions</span>
-        <span class="service-oval">Backend Development</span>
-        <span class="service-oval">API Integration</span>
-        <span class="service-oval">Data Analytics & Visualization</span>
-        <span class="service-oval">Website Redesign & Bug Fixing</span>
-        <span class="service-oval">Database Development</span>
+      <div class="services-grid" id="servicesGrid">
+        <a class="glass svc-card" data-tilt href="#contact">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+            <h3>Web Development</h3>
+          </div>
+          <p>Fast, responsive websites and modern full-stack web apps.</p>
+        </a>
+        <a class="glass svc-card" data-tilt href="#contact">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+            <h3>UI &amp; Frontend Development</h3>
+          </div>
+          <p>Clean, interactive interfaces built for smooth user experience.</p>
+        </a>
+        <a class="glass svc-card" data-tilt href="#contact">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+            <h3>Mobile App Development</h3>
+          </div>
+          <p>Cross-platform iOS and Android apps with React Native.</p>
+        </a>
+        <a class="glass svc-card" data-tilt href="#contact">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <h3>AI &amp; Machine Learning Solutions</h3>
+          </div>
+          <p>Smart ML models, LLM integration, and RAG assistants.</p>
+        </a>
+        <a class="glass svc-card" data-tilt href="#contact">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5" stroke-width="2.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5" stroke-width="2.5"/></svg></span>
+            <h3>Backend Development</h3>
+          </div>
+          <p>Scalable server logic, FastAPI, Node.js, and .NET backends.</p>
+        </a>
+        <a class="glass svc-card" data-tilt href="#contact">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+            <h3>API Integration</h3>
+          </div>
+          <p>Secure RESTful APIs and seamless third-party service hooks.</p>
+        </a>
+        <a class="glass svc-card" data-tilt href="#contact">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span>
+            <h3>Data Analytics &amp; Visualization</h3>
+          </div>
+          <p>Actionable insights, Python pipelines, and live dashboards.</p>
+        </a>
+        <a class="glass svc-card" data-tilt href="#contact">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <h3>Website Redesign &amp; Bug Fixing</h3>
+          </div>
+          <p>Modern UI refreshes, performance fixes, and clean debugging.</p>
+        </a>
+        <a class="glass svc-card" data-tilt href="#contact">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+            <h3>Database Development</h3>
+          </div>
+          <p>Structured MySQL, SQL Server, and Firestore data schemas.</p>
+        </a>
       </div>
     </section>
 
@@ -2110,29 +2344,38 @@
         <a class="glass card cert" href="certificates/DigiSkills_Full_Stack_MERN.pdf" target="_blank" rel="noopener"
           aria-label="Open Full Stack Development with MERN certificate">
           <div class="top"></div>
-          <div class="in"><span class="tag">DigiSkills.pk</span>
+          <div class="in">
+            <div class="cert-head">
+              <span class="tag">DigiSkills.pk</span>
+              <span class="cert-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+            </div>
             <h3>Full Stack Development with MERN</h3>
             <p>DigiSkills Training Program DSTP 3.0, Batch 04. Training: Aug 2026 to Oct 2026. Issued 18 Nov 2026.</p>
-            <div class="links"><span class="btn">Open certificate</span></div>
           </div>
         </a>
         <a class="glass card cert" href="certificates/Cisco_Data_Science_Python.pdf" target="_blank" rel="noopener"
           aria-label="Open Data Science Essentials with Python certificate">
           <div class="top"></div>
-          <div class="in"><span class="tag">Cisco Networking Academy</span>
+          <div class="in">
+            <div class="cert-head">
+              <span class="tag">Cisco Networking Academy</span>
+              <span class="cert-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+            </div>
             <h3>Data Science Essentials with Python</h3>
             <p>Covers DataFrames, data cleaning, Matplotlib charts, linear models and hypothesis testing. Issued 9 Jul
               2026.</p>
-            <div class="links"><span class="btn">Open certificate</span></div>
           </div>
         </a>
         <a class="glass card cert" href="certificates/IBM_AI_Fundamentals.pdf" target="_blank" rel="noopener"
           aria-label="Open Artificial Intelligence Fundamentals certificate">
           <div class="top"></div>
-          <div class="in"><span class="tag">IBM SkillsBuild</span>
+          <div class="in">
+            <div class="cert-head">
+              <span class="tag">IBM SkillsBuild</span>
+              <span class="cert-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+            </div>
             <h3>Artificial Intelligence Fundamentals</h3>
             <p>Foundations of artificial intelligence, awarded by IBM SkillsBuild. Issued 1 Aug 2026.</p>
-            <div class="links"><span class="btn">Open certificate</span></div>
           </div>
         </a>
       </div>
@@ -2148,15 +2391,7 @@
               <span class="achieve-platform">Foundation University</span>
             </div>
             <h3>Open House Project Exhibition</h3>
-            <p class="achieve-org">Technical Architecture & Live Demonstration</p>
-            <p class="achieve-desc">Selected to present an advanced software engineering project to visiting industry
-              guests, academic deans, and evaluators. Demonstrated live interactive features, explained architectural
-              pipelines, and addressed technical questions from evaluation panels.</p>
-            <div class="achieve-chips">
-              <span>Live Technical Demo</span>
-              <span>Architecture Presentation</span>
-              <span>Public Evaluation</span>
-            </div>
+            <p class="achieve-desc">Presented an engineering project live to industry guests and academic evaluators.</p>
           </article>
 
           <article class="glass achieve-card">
@@ -2165,15 +2400,7 @@
               <span class="achieve-platform">Alibaba Cloud</span>
             </div>
             <h3>Alibaba Cloud AI Hackathon</h3>
-            <p class="achieve-org">Competitive Artificial Intelligence Engineering</p>
-            <p class="achieve-desc">Competed in an intensive AI-focused engineering hackathon. Collaborated rapidly
-              under strict competition timelines to formulate machine learning approaches, apply cloud-native AI
-              services, and build a functional technical prototype.</p>
-            <div class="achieve-chips">
-              <span>AI Problem Solving</span>
-              <span>Rapid Prototyping</span>
-              <span>Cloud AI Integration</span>
-            </div>
+            <p class="achieve-desc">Built a functional cloud-native AI prototype in a competitive team hackathon.</p>
           </article>
         </div>
       </div>
@@ -2225,12 +2452,41 @@
       { t: 'Data Analysis and Visualization', n: 'FUI Energy Analytics', d: 'FUI Energy Analytics is an extensive data science and energy intelligence research project developed at Foundation University to evaluate Pakistan’s national energy generation, distribution, and consumption dynamics. Leveraging Python data science pipelines (Pandas, NumPy, Scikit-Learn) and interactive Streamlit dashboards, the system uncovers load patterns, seasonal consumption trends, and transmission inefficiencies, delivering actionable statistical models and data visualizations that directly support academic research and policy planning.', k: ['Python', 'Streamlit', 'Data Analysis', 'Machine Learning', 'Pandas'], l: [['GitHub', G + 'Energy-Analytics']], img: 'project/Energy-analytics.jpeg' }
     ];
     const SKILLS = [
-      { title: 'Frontend Development', desc: 'Visual screens, buttons, and layouts people interact with.', icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>', items: ['Next.js', 'React.js', 'JavaScript (ES6+)', 'React Native', 'HTML5', 'CSS3', 'Tailwind CSS'] },
-      { title: 'Backend & Full-Stack', desc: 'Behind-the-scenes logic, APIs, and servers powering complete apps.', icon: '<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5" stroke-width="2.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5" stroke-width="2.5"/></svg>', items: ['Node.js', 'Full-Stack Development', 'FastAPI', 'ASP.NET Core', 'PHP', 'RESTful APIs'] },
-      { title: 'AI & Machine Learning', desc: 'Intelligent models, retrieval generation, and predictive analytics.', icon: '<svg viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>', items: ['Machine Learning', 'LLMs & AI Prompting', 'RAG Architecture', 'Data Analysis', 'Energy Analytics', 'Data Visualization'] },
-      { title: 'Programming Languages', desc: 'Core languages used to engineer software, ciphers, and algorithms.', icon: '<svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>', items: ['Python', 'JavaScript', 'C++', 'C#', 'PHP', 'SQL'] },
-      { title: 'Databases & Storage', desc: 'Structured schemas, relational queries, and cloud storage systems.', icon: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>', items: ['MySQL', 'Firebase Firestore', 'SQL Server', 'Database Design', 'Data Modeling', 'Query Optimization'] },
-      { title: 'Tools & Concepts', desc: 'Development environments, version control, analytics, and core CS.', icon: '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>', items: ['Git & GitHub', 'Power BI Dashboards', 'VS Code & Visual Studio', 'Google Colab', 'OOP & Data Structures', 'Cyber Security'] }
+      ['Python', '#e3b95a'],
+      ['Next.js', '#4cc9f0'],
+      ['React.js', '#4cc9f0'],
+      ['JavaScript (ES6+)', '#e3b95a'],
+      ['React Native', '#4cc9f0'],
+      ['Node.js', '#ff9f5a'],
+      ['FastAPI', '#4cc9f0'],
+      ['ASP.NET Core', '#b57bff'],
+      ['Machine Learning', '#ff6f91'],
+      ['LLMs & AI Prompting', '#b57bff'],
+      ['RAG Architecture', '#ff6f91'],
+      ['Data Analysis', '#e3b95a'],
+      ['Data Visualization', '#4cc9f0'],
+      ['Energy Analytics', '#ff9f5a'],
+      ['HTML5', '#ff9f5a'],
+      ['CSS3', '#4cc9f0'],
+      ['Tailwind CSS', '#4cc9f0'],
+      ['Full-Stack Development', '#e3b95a'],
+      ['RESTful APIs', '#ff9f5a'],
+      ['C++', '#b57bff'],
+      ['C#', '#b57bff'],
+      ['PHP', '#b57bff'],
+      ['SQL', '#4cc9f0'],
+      ['MySQL', '#4cc9f0'],
+      ['Firebase Firestore', '#ff9f5a'],
+      ['SQL Server', '#ff6f91'],
+      ['Database Design', '#e3b95a'],
+      ['Data Modeling', '#4cc9f0'],
+      ['Query Optimization', '#ff9f5a'],
+      ['Git & GitHub', '#ff9f5a'],
+      ['Power BI Dashboards', '#e3b95a'],
+      ['VS Code & Visual Studio', '#4cc9f0'],
+      ['Google Colab', '#e3b95a'],
+      ['OOP & Data Structures', '#b57bff'],
+      ['Cyber Security', '#ff6f91']
     ];
     const modal = document.getElementById('projectModal'),
       modalClose = document.getElementById('modalClose'),
@@ -2265,46 +2521,129 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal() });
 
     const grid = document.getElementById('grid');
-    PROJECTS.forEach((p, i) => {
-      const c = document.createElement('article'); c.className = 'glass card';
-      c.setAttribute('tabindex', '0');
-      c.setAttribute('role', 'button');
-      c.setAttribute('aria-label', `View details for ${p.n}`);
+    function createProjectCard(p, isClone) {
+      const tw = document.createElement('div');
+      tw.className = 'tw';
+      const c = document.createElement('article');
+      c.className = 'glass card';
+      c.setAttribute('data-tilt', '');
+      if (isClone) {
+        c.setAttribute('aria-hidden', 'true');
+        c.setAttribute('tabindex', '-1');
+      } else {
+        c.setAttribute('tabindex', '0');
+        c.setAttribute('role', 'button');
+        c.setAttribute('aria-label', `View details for ${p.n}`);
+      }
       const link = p.l.length ? p.l[0][1] : '';
-      const floatBtn = link ? `<a class="card-btn-float" href="${link}" target="_blank" rel="noopener" aria-label="Open ${p.n} repository"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>` : `<span class="card-btn-float" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>`;
-      c.innerHTML = `<div class="card-media"><img class="card-img" src="${p.img}" alt="${p.n} preview" loading="lazy">${floatBtn}</div>` +
+      const tabAttr = isClone ? ' tabindex="-1"' : '';
+      const floatBtn = link
+        ? `<a class="card-btn-float" href="${link}" target="_blank" rel="noopener"${tabAttr} aria-label="Open ${p.n} repository"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>`
+        : `<span class="card-btn-float" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>`;
+      c.innerHTML = `<div class="card-media"><img class="card-img" src="${p.img}" alt="${p.n} preview" loading="eager" decoding="async">${floatBtn}</div>` +
         `<div class="in"><span class="tag">${p.t}</span><h3>${p.n}</h3>` +
         `<div class="card-action"><span>View project details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>`;
-      grid.appendChild(c);
       c.addEventListener('click', () => openModal(p));
-      c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(p) } });
+      if (!isClone) {
+        c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(p) } });
+      }
       const fb = c.querySelector('.card-btn-float');
       if (fb) fb.addEventListener('click', e => e.stopPropagation());
-    });
+      tw.appendChild(c);
+      return tw;
+    }
+    PROJECTS.forEach(p => grid.appendChild(createProjectCard(p, false)));
+    PROJECTS.forEach(p => grid.appendChild(createProjectCard(p, true)));
+
+    (function () {
+      const mq = document.getElementById('prjMq');
+      const prevBtn = document.getElementById('prjPrev');
+      const nextBtn = document.getElementById('prjNext');
+      const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      let pos = 0, targetDelta = 0, loopWidth = 0, stepWidth = 366, paused = false, last = performance.now();
+
+      function measure() {
+        const cloneStart = grid.children[PROJECTS.length];
+        if (cloneStart) {
+          loopWidth = cloneStart.offsetLeft;
+          stepWidth = loopWidth / PROJECTS.length;
+        }
+      }
+
+      function wrap() {
+        if (loopWidth > 0) pos = ((pos % loopWidth) - loopWidth) % loopWidth;
+      }
+
+      function tick(now) {
+        const dt = Math.min(.05, (now - last) / 1000);
+        last = now;
+        if (loopWidth > 0) {
+          if (!rm && !paused) pos -= (loopWidth / 48) * dt;
+          if (Math.abs(targetDelta) > .4) {
+            const mv = targetDelta * Math.min(1, dt * 10);
+            pos += mv;
+            targetDelta -= mv;
+          } else if (targetDelta !== 0) {
+            pos += targetDelta;
+            targetDelta = 0;
+          }
+          wrap();
+          grid.style.transform = `translate3d(${pos.toFixed(2)}px,0,0)`;
+        }
+        if (!rm || Math.abs(targetDelta) > 0) requestAnimationFrame(tick);
+      }
+
+      function nudge(dir) {
+        if (!loopWidth) measure();
+        targetDelta += dir * stepWidth;
+        if (rm) {
+          pos += targetDelta;
+          targetDelta = 0;
+          wrap();
+          grid.style.transform = `translate3d(${pos.toFixed(2)}px,0,0)`;
+        }
+      }
+
+      if (mq) {
+        mq.addEventListener('mouseenter', () => { paused = true; });
+        mq.addEventListener('mouseleave', () => { paused = false; });
+      }
+      [prevBtn, nextBtn].forEach(b => {
+        if (!b) return;
+        b.addEventListener('mouseenter', () => { paused = true; });
+        b.addEventListener('mouseleave', () => { paused = false; });
+      });
+      if (prevBtn) prevBtn.addEventListener('click', () => nudge(1));
+      if (nextBtn) nextBtn.addEventListener('click', () => nudge(-1));
+      addEventListener('resize', measure);
+      addEventListener('load', measure);
+      measure();
+      if (!rm) requestAnimationFrame(tick);
+    })();
+
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      document.querySelectorAll('[data-tilt]').forEach(c => {
+        c.addEventListener('pointermove', e => {
+          const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          c.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateZ(10px)`;
+        });
+        c.addEventListener('pointerleave', () => c.style.transform = '');
+      });
+    }
     document.querySelectorAll('.cert').forEach(c => { c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(14px)` }); c.addEventListener('pointerleave', () => c.style.transform = '') });
     const skillBox = document.getElementById('skillList');
-    skillBox.innerHTML = SKILLS.map(s => {
-      const cnt = s.items.length < 10 ? '0' + s.items.length : s.items.length;
-      const lis = s.items.map(it => `<li><span class="skill-bullet"></span><span>${it}</span></li>`).join('');
-      return `<article class="glass skill-card"><div class="skill-head"><div class="skill-icon" aria-hidden="true">${s.icon}</div><div class="skill-info"><h3 class="skill-title">${s.title}</h3><p class="skill-desc">${s.desc}</p></div><span class="skill-count">${cnt}</span></div><ul class="skill-items">${lis}</ul></article>`;
-    }).join('');
-        skillBox.querySelectorAll('.skill-card').forEach(c => {
-      c.addEventListener('pointermove', e => {
-        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        c.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateZ(10px)`
-      });
-      c.addEventListener('pointerleave', () => c.style.transform = '');
-    });
+    skillBox.innerHTML = SKILLS.map(s => `<span style="--c:${s[1]}">${s[0]}</span>`).join('');
 
     document.addEventListener('pointermove', e => { const g = e.target.closest && e.target.closest('.glass'); if (g) { const r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px') } });
     const bar = document.getElementById('bar'), navLinks = [...document.querySelectorAll('nav a')], navSecs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
     function spy() { bar.style.transform = 'scaleX(' + scrollY / Math.max(1, document.body.scrollHeight - innerHeight) + ')'; let cur = -1; navSecs.forEach((x, i) => { if (x.getBoundingClientRect().top < innerHeight * .4) cur = i }); navLinks.forEach((a, i) => a.classList.toggle('on', i === cur)) }
     addEventListener('scroll', spy, { passive: true }); spy();
 
-    /* 3D scene: a neural-network globe that reacts to scroll and pointer */
+    /* 3D scene: a neural-network globe confined to the home section */
     (function () {
       const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
       const cv = document.getElementById('bg');
+      const home = document.getElementById('home');
       const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
       R.setPixelRatio(Math.min(devicePixelRatio, 2));
       const S = new THREE.Scene(); S.fog = new THREE.Fog(0x071C34, 6, 13);
@@ -2315,8 +2654,16 @@
         const y = 1 - i / (N - 1) * 2, r = Math.sqrt(1 - y * y), a = i * 2.399963;
         const v = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(2.1); pts.push(v); pos.push(v.x, v.y, v.z)
       }
+      const dotCv = document.createElement('canvas'); dotCv.width = dotCv.height = 64;
+      const dctx = dotCv.getContext('2d'), dg = dctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      dg.addColorStop(0, '#fff7d6');
+      dg.addColorStop(.28, '#ffd978');
+      dg.addColorStop(.55, 'rgba(255, 200, 87, .45)');
+      dg.addColorStop(1, 'rgba(255, 200, 87, 0)');
+      dctx.fillStyle = dg; dctx.fillRect(0, 0, 64, 64);
+      const dotTex = new THREE.CanvasTexture(dotCv);
       const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      grp.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x87B2CC, size: .07, transparent: true, opacity: .95 })));
+      grp.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffd978, map: dotTex, size: .16, transparent: true, opacity: .98, depthWrite: false })));
       const lp = []; for (let i = 0; i < N; i++)for (let j = i + 1; j < N; j++)if (pts[i].distanceTo(pts[j]) < .78) lp.push(pts[i].x, pts[i].y, pts[i].z, pts[j].x, pts[j].y, pts[j].z);
       const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
       grp.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x6298BC, transparent: true, opacity: .45 })));
@@ -2324,22 +2671,136 @@
       const ring = new THREE.Mesh(new THREE.TorusGeometry(3.1, .012, 8, 160), new THREE.MeshBasicMaterial({ color: 0xC0CED1, transparent: true, opacity: .55 }));
       ring.rotation.x = 1.2; grp.add(ring);
       const ring2 = ring.clone(); ring2.scale.setScalar(1.18); ring2.rotation.set(.5, 0, .9); grp.add(ring2);
-      let mx = 0, my = 0, sc = 0, wide = true;
+      let mx = 0, my = 0, wide = true;
       addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5 });
-      function size() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); wide = w > 860 }
-      addEventListener('resize', size); size();
-      addEventListener('scroll', () => { sc = scrollY / Math.max(1, document.body.scrollHeight - innerHeight) }, { passive: true });
+      function size() {
+        const w = innerWidth, h = home ? Math.max(innerHeight, home.offsetHeight) : innerHeight;
+        cv.style.height = h + 'px';
+        R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); wide = w > 860
+      }
+      addEventListener('resize', size); addEventListener('load', size); size();
       let t = 0;
       function frame() {
-        if (!reduce) t += .0035;
-        const tx = wide ? 2.7 * Math.cos(sc * Math.PI * 3) : 0, ty = wide ? 0 : -1.2 * Math.sin(sc * Math.PI * 3);
-        grp.position.x += (tx - grp.position.x) * .05; grp.position.y += (ty - grp.position.y) * .05;
-        const s = 1 + .25 * Math.sin(sc * Math.PI * 2); grp.scale.setScalar(s);
-        grp.rotation.y = t + sc * Math.PI * 4 + mx * .8; grp.rotation.x = my * .5 + sc * .6;
-        ring.rotation.z = t * 2; ring2.rotation.z = -t * 1.4;
-        R.render(S, C); requestAnimationFrame(frame)
+        const homeBottom = home ? home.offsetHeight : innerHeight;
+        if (scrollY < homeBottom + 120) {
+          if (!reduce) t += .0035;
+          const tx = wide ? 2.7 : 0;
+          grp.position.x += (tx - grp.position.x) * .05; grp.position.y += (0 - grp.position.y) * .05;
+          grp.rotation.y = t + mx * .8; grp.rotation.x = my * .5;
+          ring.rotation.z = t * 2; ring2.rotation.z = -t * 1.4;
+          R.render(S, C)
+        }
+        requestAnimationFrame(frame)
       }
       frame();
+    })();
+
+    /* 3D network background: visible on all screens except the home page */
+    (function () {
+      const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const c = document.getElementById('net'), x = c.getContext('2d'), homeEl = document.getElementById('home');
+      if (!c || !x) return;
+      let W, H, K, nodes = [], E = [], PK = [], mx = 0, my = 0, t = 0;
+      const R = (a, b) => a + Math.random() * (b - a);
+      function size() {
+        const d = Math.min(devicePixelRatio || 1, 2);
+        W = innerWidth; H = innerHeight;
+        c.width = W * d; c.height = H * d;
+        x.setTransform(d, 0, 0, d, 0, 0);
+        K = Math.max(W, H) / 1500;
+      }
+      function init() {
+        const N = W < 700 ? 60 : 120;
+        nodes = Array.from({ length: N }, (_, i) => ({
+          x: R(-1000, 1000), y: R(-650, 650), z: R(-700, 700),
+          hub: i % 10 === 0, ph: R(0, 6.28)
+        }));
+        E = [];
+        for (let i = 0; i < N; i++) {
+          for (let j = i + 1; j < N; j++) {
+            const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+            if (d < (a.hub || b.hub ? 460 : 330)) E.push([i, j, d]);
+          }
+        }
+        PK = E.length ? Array.from({ length: W < 700 ? 8 : 16 }, () => ({
+          e: E[Math.random() * E.length | 0], p: Math.random(), v: R(.004, .011), r: Math.random() < .5
+        })) : [];
+      }
+      const mix = (q) => `${72 + (135 - 72) * q | 0},${132 + (198 - 132) * q | 0},${176 + (236 - 176) * q | 0}`;
+      function fade() {
+        const h = homeEl ? homeEl.offsetHeight : innerHeight;
+        const p = Math.max(0, Math.min(1, (scrollY - h * .38) / (h * .42)));
+        const maxOp = W <= 960 ? .65 : .9;
+        c.style.opacity = (p * maxOp).toFixed(3);
+        return p;
+      }
+      function frame() {
+        const pFade = fade();
+        if (pFade >= .01) {
+          if (!rm) t += .0014;
+          const ay = t + scrollY * .0005 + mx * .3, ax = .28 + my * .14 + Math.sin(t * .7) * .05;
+          const ca = Math.cos(ay), sa = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+          x.clearRect(0, 0, W, H);
+          const P = nodes.map(n => {
+            const X = n.x * ca + n.z * sa, Z = -n.x * sa + n.z * ca;
+            const Y = n.y * cx - Z * sx, Z2 = n.y * sx + Z * cx;
+            const s = 1000 / (1000 + Z2 + 700);
+            return { x: W / 2 + X * s * K, y: H / 2 + Y * s * K, s, q: Math.max(0, Math.min(1, (s - .42) / .58)) };
+          });
+          x.lineWidth = 1.2;
+          for (const [i, j, d] of E) {
+            const a = P[i], b = P[j], q = (a.q + b.q) / 2, al = (1 - d / 460) * (.2 + .55 * q);
+            if (al < .03) continue;
+            x.strokeStyle = `rgba(${mix(q)},${al})`;
+            x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+          }
+          nodes.forEach((n, i) => {
+            const p = P[i], pulse = .8 + .2 * Math.sin(t * 40 + n.ph), r = (n.hub ? 6 : 3) * p.s * K * 1.6 * pulse;
+            if (n.hub) {
+              x.strokeStyle = `rgba(255,208,102,${.35 + .5 * p.q})`;
+              x.lineWidth = 1.4;
+              x.beginPath();
+              for (let k = 0; k < 6; k++) {
+                const a = k * Math.PI / 3 + t * 3;
+                x.lineTo(p.x + Math.cos(a) * r * 2, p.y + Math.sin(a) * r * 2);
+              }
+              x.closePath(); x.stroke();
+              const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 5);
+              g.addColorStop(0, `rgba(255,200,87,${.38 * p.q})`);
+              g.addColorStop(1, 'rgba(255,200,87,0)');
+              x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, r * 5, 0, 7); x.fill();
+              x.fillStyle = `rgba(255,217,120,${.45 + .55 * p.q})`;
+            } else {
+              x.fillStyle = `rgba(${mix(p.q)},${.35 + .65 * p.q})`;
+            }
+            x.beginPath(); x.arc(p.x, p.y, Math.max(r, 1), 0, 7); x.fill();
+          });
+          x.lineWidth = 1;
+          for (const k of PK) {
+            if (!rm) k.p += k.v;
+            if (k.p >= 1) {
+              k.e = E[Math.random() * E.length | 0]; k.p = 0; k.r = Math.random() < .5;
+            }
+            const a = P[k.e[k.r ? 1 : 0]], b = P[k.e[k.r ? 0 : 1]];
+            const px = a.x + (b.x - a.x) * k.p, py = a.y + (b.y - a.y) * k.p;
+            const tx = a.x + (b.x - a.x) * Math.max(k.p - .12, 0), ty = a.y + (b.y - a.y) * Math.max(k.p - .12, 0);
+            const q = (a.q + b.q) / 2;
+            const g = x.createLinearGradient(tx, ty, px, py);
+            g.addColorStop(0, 'rgba(255,200,87,0)');
+            g.addColorStop(1, `rgba(255,217,120,${.5 + .5 * q})`);
+            x.strokeStyle = g; x.lineWidth = 2;
+            x.beginPath(); x.moveTo(tx, ty); x.lineTo(px, py); x.stroke();
+            x.fillStyle = '#fff'; x.beginPath(); x.arc(px, py, 1.6 + q * 1.6, 0, 7); x.fill();
+          }
+        } else {
+          x.clearRect(0, 0, W, H);
+        }
+        if (!rm) requestAnimationFrame(frame);
+      }
+      addEventListener('pointermove', e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; }, { passive: true });
+      addEventListener('resize', () => { size(); init(); if (rm) frame(); });
+      if (rm) addEventListener('scroll', () => frame(), { passive: true });
+      size(); init(); frame();
     })();
 
     /* Mobile Drawer toggle logic */
